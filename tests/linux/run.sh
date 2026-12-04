@@ -21,7 +21,7 @@ COPYFILE_DISABLE=1 tar -C "$REPO" --exclude .git --exclude .env -cf - . |
         apt-get update -qq
         DEBIAN_FRONTEND=noninteractive apt-get install -y -qq sudo git curl ca-certificates perl >/dev/null
     else
-        dnf install -y -q sudo git curl perl-Time-HiRes findutils procps-ng diffutils >/dev/null
+        dnf install -y -q sudo util-linux git curl perl-Time-HiRes findutils procps-ng diffutils >/dev/null
     fi
     useradd -m -s /bin/bash tester
     echo "tester ALL=(ALL) NOPASSWD:ALL" > /etc/sudoers.d/tester
