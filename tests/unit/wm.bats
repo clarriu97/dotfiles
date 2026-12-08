@@ -55,3 +55,10 @@ setup() {
     run jq -e '[.profiles[0].complex_modifications.rules[].manipulators[] | select(.from.key_code == "d" and .from.modifiers.mandatory == ["left_option"] and .to[0].modifiers == ["left_control", "left_option", "left_shift", "left_command"])] | length == 1' "$KARABINER"
     [ "$status" -eq 0 ]
 }
+
+@test "Left Option + arrows, with or without Shift, stay free for word navigation and selection" {
+    run grep -nE '^ctrl-alt-(shift-)?(left|right|up|down) =' "$AEROSPACE"
+    [ "$status" -ne 0 ]
+    run jq -e '[.profiles[].complex_modifications.rules[].manipulators[] | select((.from.key_code | test("_arrow$")) and (.from.modifiers.mandatory - ["shift"]) == ["left_option"])] | length == 0' "$KARABINER"
+    [ "$status" -eq 0 ]
+}

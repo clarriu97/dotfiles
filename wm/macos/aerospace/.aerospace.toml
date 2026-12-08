@@ -9,6 +9,9 @@
 #   i3 $mod+Shift  -> Left Option + Shift      (ctrl-alt-shift-*)
 #   i3 $mod+Ctrl   -> Left Option + Cmd        (ctrl-alt-cmd-*)
 #
+# No Left Option + arrows (with or without Shift): macOS uses them to move and
+# select word by word in every text field.
+#
 # Keys use qwerty positions. On a Spanish keyboard: 'semicolon' is ñ, 'slash' is -
 # and 'rightSquareBracket' is +.
 # tests/unit/wm.bats checks that every key bound here is remapped by Karabiner.
@@ -51,19 +54,11 @@ ctrl-alt-j = 'focus left'
 ctrl-alt-k = 'focus down'
 ctrl-alt-l = 'focus up'
 ctrl-alt-semicolon = 'focus right'
-ctrl-alt-left = 'focus left'
-ctrl-alt-down = 'focus down'
-ctrl-alt-up = 'focus up'
-ctrl-alt-right = 'focus right'
 
 ctrl-alt-shift-j = 'move left'
 ctrl-alt-shift-k = 'move down'
 ctrl-alt-shift-l = 'move up'
 ctrl-alt-shift-semicolon = 'move right'
-ctrl-alt-shift-left = 'move left'
-ctrl-alt-shift-down = 'move down'
-ctrl-alt-shift-up = 'move up'
-ctrl-alt-shift-right = 'move right'
 
 ctrl-alt-f = 'fullscreen'
 ctrl-alt-s = 'layout v_accordion'
