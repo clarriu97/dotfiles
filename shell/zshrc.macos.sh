@@ -15,6 +15,39 @@ BREW_PREFIX="${HOMEBREW_PREFIX:-/opt/homebrew}"
 VSCODE_BIN="/Applications/Visual Studio Code.app/Contents/Resources/app/bin"
 [[ -d "$VSCODE_BIN" ]] && export PATH="$PATH:$VSCODE_BIN"
 
+# --- Text editing like any macOS text field -------------------------------
+# Option + Left/Right jump to the start / end of words, Option + Shift + Left/Right select them,
+# typing or Delete replaces the selection, Option + Fn + Delete deletes the
+# next word, and words stop at / . -
+# Defined before the plugins below so they wrap these widgets too.
+select-word() {
+    (( REGION_ACTIVE )) || zle set-mark-command
+    zle ${WIDGET#select-}
+}
+replace-selection() {
+    if (( REGION_ACTIVE && MARK != CURSOR )); then
+        zle kill-region
+        [[ $WIDGET == backward-delete-char ]] && return
+    fi
+    zle .$WIDGET
+}
+deselect-unless-selecting() {
+    [[ $LASTWIDGET == select-*-word ]] || REGION_ACTIVE=0
+}
+zle -N select-backward-word select-word
+zle -N select-emacs-forward-word select-word
+zle -N self-insert replace-selection
+zle -N backward-delete-char replace-selection
+autoload -Uz add-zle-hook-widget
+add-zle-hook-widget line-pre-redraw deselect-unless-selecting
+bindkey "^[[1;3D" backward-word
+bindkey "^[[1;3C" emacs-forward-word
+bindkey "^[f" emacs-forward-word
+bindkey "^[[1;4D" select-backward-word
+bindkey "^[[1;4C" select-emacs-forward-word
+bindkey "^[[3;3~" kill-word
+WORDCHARS="${WORDCHARS//[\/.-]/}"
+
 # --- Autosuggestions, syntax highlighting and Powerlevel10k ----------------
 # Warp ships these out of the box, so they are only loaded outside Warp
 # (e.g. the VS Code integrated terminal).

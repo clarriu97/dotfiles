@@ -85,8 +85,6 @@ welcome
 # ===========================================================================
 #  Key bindings
 # ===========================================================================
-bindkey "^[[1;3C" end-of-line        # ALT + >
-bindkey "^[[1;3D" beginning-of-line  # ALT + <
 bindkey "^[[1;5C" forward-word       # CTRL + >
 bindkey "^[[1;5D" backward-word      # CTRL + <
 bindkey "^[[3~"   delete-char        # Delete key

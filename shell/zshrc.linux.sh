@@ -17,6 +17,10 @@ if [[ "$TERM_PROGRAM" != "WarpTerminal" && -t 0 ]]; then
         source "$HOME/powerlevel10k/powerlevel10k.zsh-theme"
 fi
 
+# --- Alt + Left/Right: line start / end ------------------------------------
+bindkey "^[[1;3D" beginning-of-line
+bindkey "^[[1;3C" end-of-line
+
 # --- Linux-specific aliases ------------------------------------------------
 alias spo="systemctl poweroff"
 alias srb="systemctl reboot"
