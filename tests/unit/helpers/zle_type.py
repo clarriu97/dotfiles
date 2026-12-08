@@ -13,13 +13,19 @@ import tempfile
 import time
 
 
+seen = b""
+
+
 def read_until(fd, pattern, seconds):
+    global seen
     out = b""
     end = time.time() + seconds
     while time.time() < end:
         if select.select([fd], [], [], 0.05)[0]:
             try:
-                out += os.read(fd, 4096)
+                chunk = os.read(fd, 4096)
+                out += chunk
+                seen += chunk
             except OSError:
                 break
             match = re.search(pattern, out)
@@ -48,4 +54,6 @@ os.write(fd, keys + b"\r")
 match = read_until(fd, rb"RESULT\[(.*?)\]END", 10)
 os.write(fd, b"exit\r")
 shutil.rmtree(zdotdir)
-print(match.group(1).decode() if ready and match else "<no command ran>")
+if not (ready and match):
+    sys.exit(f"no command ran; terminal showed: {seen[-500:]!r}")
+print(match.group(1).decode())
