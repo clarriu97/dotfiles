@@ -48,7 +48,7 @@ env = {"HOME": os.environ["HOME"], "ZDOTDIR": zdotdir, "TERM": "xterm", "PATH": 
        "POWERLEVEL9K_DISABLE_CONFIGURATION_WIZARD": "true"}
 pid, fd = pty.fork()
 if pid == 0:
-    os.execvpe("zsh", ["zsh", "-i"], env)
+    os.execvpe("zsh", ["zsh", "--no-globalrcs", "-i"], env)
 ready = read_until(fd, rb"READY", 10)
 os.write(fd, keys + b"\r")
 match = read_until(fd, rb"RESULT\[(.*?)\]END", 10)
