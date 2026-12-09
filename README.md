@@ -100,14 +100,14 @@ Log out and pick **i3** on the login screen.
 
 ## ⌨️ Window manager keys
 
-**Mod** = `Win` on Linux, **left** `Option` on macOS (same place on the keyboard). The **right** `Option` key still types `@ # | [ ] { }` on a Spanish keyboard.
+**Mod** = `Win` on Linux, **left** `Option` on macOS (same place on the keyboard). The **right** `Option` key still types `@ # | [ ] { }` on a Spanish keyboard. On macOS, `Option` + arrows are left to text editing: jump (and with `Shift`, select) word by word, as in any macOS app. That is why focus and window moves use only `j` `k` `l` `ñ` there: on Linux word jumps use `Ctrl`, so `Win` + arrows never clashed.
 
 | Do this | Press |
 |---|---|
 | Open a terminal | `Mod` + `Enter` |
 | App launcher (rofi / Raycast) | `Mod` + `d` |
-| Move focus | `Mod` + `j` `k` `l` `ñ` or arrows |
-| Move the window | `Mod` + `Shift` + `j` `k` `l` `ñ` or arrows |
+| Move focus | `Mod` + `j` `k` `l` `ñ` (arrows too on Linux) |
+| Move the window | `Mod` + `Shift` + `j` `k` `l` `ñ` (arrows too on Linux) |
 | Go to workspace 1–10 | `Mod` + `1` … `0` |
 | Send window to workspace | `Mod` + `Shift` + `1` … `0` |
 | Previous workspace | `Mod` + `Tab` |
@@ -124,8 +124,8 @@ Log out and pick **i3** on the login screen.
 | Terminal (Warp) | `Win`+`Enter` | `L⌥`+`Enter` |
 | Ghostty | — | `L⌥`+`Shift`+`Enter` |
 | Launcher | `Win`+`d` (rofi) | `L⌥`+`d` (Raycast) |
-| Focus | `Win`+`j/k/l/ñ`, arrows | `L⌥`+`j/k/l/ñ`, arrows |
-| Move window | `Win`+`Shift`+`j/k/l/ñ`, arrows | `L⌥`+`Shift`+`j/k/l/ñ`, arrows |
+| Focus | `Win`+`j/k/l/ñ`, arrows | `L⌥`+`j/k/l/ñ` |
+| Move window | `Win`+`Shift`+`j/k/l/ñ`, arrows | `L⌥`+`Shift`+`j/k/l/ñ` |
 | Workspace *n* / send window to *n* | `Win`+`n` / `Win`+`Shift`+`n` | `L⌥`+`n` / `L⌥`+`Shift`+`n` |
 | Previous workspace | `Win`+`Tab` | `L⌥`+`Tab` |
 | Workspace to other monitor | `Win`+`Ctrl`+`<` / `>` | `L⌥`+`⌘`+`j/ñ` or arrows |
@@ -155,7 +155,9 @@ Log out and pick **i3** on the login screen.
 | `Ctrl` + `T` | Fuzzy-find a file and paste its path |
 | `Ctrl` + `R` | Fuzzy-search your command history |
 | `Alt` + `C` | Fuzzy-find a folder and go there |
-| `Ctrl` + `←` / `→` | Jump word by word |
+| `Ctrl` + `←` / `→` | Jump word by word (also `Option` + `←` / `→` on macOS) |
+| `Option` + `Delete` | Delete the previous word (stops at `/ . -` on macOS) |
+| `Option` + `Shift` + `←` / `→` | Select word by word; typing or `Delete` replaces it (macOS) |
 
 Handy aliases:
 
