@@ -100,7 +100,7 @@ Log out and pick **i3** on the login screen.
 
 ## ⌨️ Window manager keys
 
-**Mod** = `Win` on Linux, **left** `Option` on macOS (same place on the keyboard). The **right** `Option` key still types `@ # | [ ] { }` on a Spanish keyboard. On macOS, `Option` + arrows are left to text editing: jump (and with `Shift`, select) word by word, as in any macOS app.
+**Mod** = `Win` on Linux, **left** `Option` on macOS (same place on the keyboard). The **right** `Option` key still types `@ # | [ ] { }` on a Spanish keyboard. On macOS, `Option` + arrows are left to text editing: jump (and with `Shift`, select) word by word, as in any macOS app. That is why focus and window moves use only `j` `k` `l` `ñ` there: on Linux word jumps use `Ctrl`, so `Win` + arrows never clashed.
 
 | Do this | Press |
 |---|---|

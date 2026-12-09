@@ -11,6 +11,7 @@
 #
 # No Left Option + arrows (with or without Shift): macOS uses them to move and
 # select word by word in every text field.
+# Focus and move windows with j k l ñ instead (i3's own keys).
 #
 # Keys use qwerty positions. On a Spanish keyboard: 'semicolon' is ñ, 'slash' is -
 # and 'rightSquareBracket' is +.
